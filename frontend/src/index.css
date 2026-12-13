@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-[#FEF2D0] text-aubergine-900 font-sans selection:bg-marigold-400 selection:text-aubergine-900;
+    background-image:
+      radial-gradient(at 10% 0%, rgba(245, 185, 66, 0.35) 0px, transparent 50%),
+      radial-gradient(at 90% 100%, rgba(229, 161, 36, 0.25) 0px, transparent 45%);
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    @apply outline-none ring-2 ring-aubergine-700 ring-offset-2 ring-offset-marigold-50;
+  }
+}
+
+@layer components {
+  .card-surface {
+    @apply bg-white rounded-2xl border border-marigold-200/90 shadow-card transition-shadow duration-200;
+  }
+  .card-marigold {
+    @apply bg-gradient-to-br from-marigold-100 via-marigold-50 to-white rounded-2xl border border-marigold-400/70 shadow-card;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm bg-marigold-500 text-aubergine-900 hover:bg-marigold-400 active:bg-marigold-600 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed shadow-sm hover:shadow;
+  }
+  .btn-aubergine {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-sm bg-aubergine-800 text-marigold-100 hover:bg-aubergine-700 active:bg-aubergine-900 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed shadow-sm border border-aubergine-700;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm bg-ice-silver-100 text-aubergine-900 border border-ice-silver-300 hover:bg-ice-silver-200/70 transition-all duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .input-field {
+    @apply w-full rounded-xl border border-ice-silver-300 bg-ice-silver-50/70 px-3.5 py-2.5 text-sm text-aubergine-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-marigold-500/40 focus:border-aubergine-700 transition-colors;
+  }
+  .input-readonly {
+    @apply w-full rounded-xl border border-ice-silver-200 bg-ice-silver-100 px-3.5 py-2.5 text-sm text-slate-600 cursor-not-allowed;
+  }
+}
