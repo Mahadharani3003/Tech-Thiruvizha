@@ -73,9 +73,9 @@ class AchievementSubmission(models.Model):
     location_scope = models.CharField(max_length=16, choices=LocationScope.choices)
     exact_location = models.CharField(max_length=255)
 
-    certificate_file = models.FileField(upload_to='certificates/%Y/%m/')
+    certificate_file = models.FileField(upload_to='certificates/%Y/%m/', max_length=500)
     certificate_sha256 = models.CharField(max_length=64, blank=True, default='', db_index=True)
-    geotag_photo = models.FileField(upload_to='geotags/%Y/%m/', null=True, blank=True)
+    geotag_photo = models.FileField(upload_to='geotags/%Y/%m/', max_length=500, null=True, blank=True)
     geotag_latitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     geotag_longitude = models.DecimalField(max_digits=9, decimal_places=6, null=True, blank=True)
     geotag_exif_verified = models.BooleanField(default=False)
